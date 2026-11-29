@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futures Automation Foundations — a free course presented by PropTradeBot</title>
+  <meta name="description" content="A free six-video course: how futures work, prop-firm rules, orders and risk, and how to automate your own signals safely, starting in simulation. Presented by PropTradeBot.">
+  <link rel="canonical" href="https://proptradebot.com/course">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PropTradeBot">
+  <meta property="og:title" content="Futures Automation Foundations — free course">
+  <meta property="og:description" content="Six short videos, from zero to your first simulated automated trade. Presented by PropTradeBot.">
+  <meta property="og:url" content="https://proptradebot.com/course">
+  <meta property="og:image" content="https://proptradebot.com/img/og-card-2026-11.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/ptb-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+  :root{
+    --paper:#f5f3ee; --paper2:#ecE9e1; --ink:#15171b; --ink2:#3b3f46; --muted:#6a6e75; --line:#d9d5cb;
+    --green:#0e7a4a; --red:#b3261e;
+    --term:#121417; --termline:#2a2e34; --termtext:#d7dbe0; --termdim:#7d848d;
+    --serif:"Iowan Old Style","Charter","Palatino","Georgia",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",sans-serif;
+    --mono:ui-monospace,"SF Mono","Menlo","Consolas",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--green)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 40px}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:76px;border-bottom:1px solid var(--line)}
+  .tag{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  h1{font:500 58px/1.04 var(--serif);letter-spacing:-.02em}
+  h1 em,h2 em{font-style:italic;color:var(--green)}
+  h2{font:500 42px/1.1 var(--serif);letter-spacing:-.015em}
+  h3{font:500 22px/1.25 var(--serif)}
+  .hero{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;padding:72px 0 80px}
+  .hero-copy{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px}
+  .lede{font-size:19px;color:var(--ink2);max-width:32em}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 28px;font:13px/1.4 var(--mono);color:var(--muted)}
+  form.signup{flex:1 1 360px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:16px}
+  form.signup h2{font-size:26px}
+  form.signup p{font-size:15px;color:var(--ink2)}
+  label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+  input[type=text],input[type=email]{height:46px;padding:0 12px;border-radius:6px;border:1px solid #c9c4b8;background:var(--paper);color:var(--ink);font:16px var(--sans)}
+  input:focus{outline:2px solid var(--green);outline-offset:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:0;background:var(--ink);color:var(--paper);font:600 15px/1 var(--sans);cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--green)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .fine{font-size:13px;color:var(--muted)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  #msg{min-height:1.2em;font-size:15px}
+  .band{border-top:1px solid var(--line);background:var(--paper2)}
+  .band .wrap,.sec{padding-top:72px;padding-bottom:72px}
+  .head{display:flex;flex-direction:column;gap:10px;max-width:680px;margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .lesson{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 22px 26px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+  .lesson .n{font:13px/1 var(--mono);color:var(--muted)}
+  .lesson p{font-size:15px;color:var(--ink2)}
+  .split{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+  .split > div:first-child{flex:999 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px}
+  .split p{font-size:18px;color:var(--ink2)}
+  .log{flex:1 1 380px;min-width:0;background:var(--term);border:1px solid var(--termline);border-radius:8px;overflow:hidden;font:13px/1.5 var(--mono)}
+  .log .top{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--termline);color:var(--termdim)}
+  .log .row{display:flex;gap:16px;padding:14px 16px;border-bottom:1px solid var(--termline)}
+  .log .row:last-child{border-bottom:0}
+  .log b{flex:0 0 76px}
+  .log .no{color:#e5776f}.log .yes{color:#7fcfa4}
+  .log span{display:flex;flex-direction:column;gap:4px;color:var(--termtext)}
+  .log small{font-size:13px;color:var(--termdim)}
+  .fit{display:flex;flex-wrap:wrap;gap:24px;border-top:1px solid var(--line)}
+  .fit > div{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .fit h2{font-size:28px}
+  .fit ul{padding-left:20px;display:flex;flex-direction:column;gap:10px;color:var(--ink2)}
+  .dark{background:var(--ink);color:var(--paper)}
+  .dark .wrap{padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+  .dark h2{font-size:40px}
+  .dark h2 em{color:#7fcfa4}
+  .dark p{color:#b9bdc4;font-size:16px;margin-top:12px}
+  .dark .btn{background:var(--paper);color:var(--ink)}
+  .dark .btn:hover{background:#fff}
+  footer{padding:40px 0 56px;display:flex;flex-direction:column;gap:14px;font-size:13px;line-height:1.6;color:var(--muted)}
+  footer .links{display:flex;flex-wrap:wrap;gap:20px}
+  @media (max-width:640px){.wrap{padding:0 20px} h1{font-size:42px} h2{font-size:32px} .dark h2{font-size:30px} .hero{padding:44px 0 56px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="/" style="display:block;line-height:0"><img src="/img/ptb-logo-light-small.svg" alt="PropTradeBot" style="height:26px;width:auto"></a>
+    <span class="tag">Free course · no payment details</span>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Free course · presented by PropTradeBot</div>
+      <h1>Futures Automation <em>Foundations</em></h1>
+      <p class="lede">Understand futures, risk, prop-firm rules, and how to automate your own signals safely, starting in simulation. Six short videos from zero to your first simulated automated trade.</p>
+      <div class="facts"><span>6 videos · 5–10 min</span><span>Worksheet + checklist</span><span>Practice accounts only</span></div>
+    </div>
+
+    <form class="signup" id="signup" novalidate>
+      <h2>Get the course by email</h2>
+      <p>Video 1 and your worksheet arrive right away. The rest follow over the next week.</p>
+      <label for="c-name">First name<input id="c-name" type="text" maxlength="60" autocomplete="given-name"></label>
+      <label for="c-email">Email<input id="c-email" type="email" maxlength="254" autocomplete="email" required></label>
+      <input type="text" class="hp" id="c-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn" id="c-submit">Send me video 1</button>
+      <p id="msg" role="status"></p>
+      <p class="fine">Free. Unsubscribe any time. Futures are high risk; this is education, not financial advice. <a href="/privacy.html">Privacy policy</a></p>
+    </form>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">The course</div>
+      <h2>From zero to your first simulated automated trade.</h2>
+    </div>
+    <div class="grid">
+      <div class="lesson"><span class="n">01 · 8 min</span><h3>How futures work</h3><p>ES versus MES, ticks and points, leverage and fees, and why a small move is a big move in your account.</p></div>
+      <div class="lesson"><span class="n">02 · 8 min</span><h3>Prop-firm accounts</h3><p>Evaluations, funded accounts, trailing drawdown, daily loss limits, and your firm’s rules on automation.</p></div>
+      <div class="lesson"><span class="n">03 · 9 min</span><h3>Orders and risk</h3><p>Market, limit and stop orders; stops, targets, trims and runners; slippage and rejected orders.</p></div>
+      <div class="lesson"><span class="n">04 · 9 min</span><h3>Signals versus execution</h3><p>Where trade ideas come from, how one signal travels to your broker, and what can fail at every stage.</p></div>
+      <div class="lesson"><span class="n">05 · 10 min</span><h3>Build a simulated setup</h3><p>One practice account, one test alert, and a log you check line by line before trusting anything.</p></div>
+      <div class="lesson"><span class="n">06 · 7 min</span><h3>Are you ready for live?</h3><p>Risk capital, a signal source you trust on evidence, and your firm’s written permission.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap sec">
+  <div class="split">
+    <div>
+      <div class="eyebrow">Why this course is different</div>
+      <h2>Honest about where it breaks.</h2>
+      <p>Signals arrive late. Orders get rejected. Fills slip. Prop accounts end on rule breaks, not just bad trades. You'll see where each of those happens, and why a good execution tool refuses a bad signal instead of trading it.</p>
+      <p>I'm Richard. I built PropTradeBot to execute my own signals on prop accounts. This is the course I wish I'd had before I automated anything.</p>
+    </div>
+    <div class="log" role="img" aria-label="Illustration of a log where a late, incomplete or oversized signal is refused and a valid one is traded">
+      <div class="top"><span>course · video 4</span><span>illustration</span></div>
+      <div class="row"><b class="no">REFUSED</b><span>Signal arrived 90 s late<small>Stale signals are never traded.</small></span></div>
+      <div class="row"><b class="no">REFUSED</b><span>Alert is missing its stop<small>No stop, no entry.</small></span></div>
+      <div class="row"><b class="no">REFUSED</b><span>Size over the account limit<small>Your preset decides size, not the alert.</small></span></div>
+      <div class="row"><b class="yes">TRADED</b><span>BUY MES1! · practice account<small>Sized, stopped and laddered by your preset.</small></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="fit sec">
+    <div>
+      <h2>This course is for you if</h2>
+      <ul>
+        <li>You're curious how automated futures trading actually works</li>
+        <li>You have a strategy or signal provider and want it executed reliably</li>
+        <li>You trade a prop account and need to stay inside its rules</li>
+      </ul>
+    </div>
+    <div>
+      <h2>It isn't, if you want</h2>
+      <ul>
+        <li>A bot that makes money while you're not watching</li>
+        <li>A strategy handed to you. Automation executes signals; it doesn't create them</li>
+        <li>Promises about profits or passing an evaluation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section class="dark">
+  <div class="wrap">
+    <div style="flex:999 1 480px;min-width:0">
+      <h2>Start in simulation. <em>Stay there until you're ready.</em></h2>
+      <p>Already have a strategy or signal provider? The last video covers PropTradeBot's 7-day trial and a free setup session.</p>
+    </div>
+    <a class="btn" href="#signup">Start the free course</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <p>Futures Automation Foundations is presented by PropTradeBot for education only. It is not financial, investment or trading advice. Futures trading involves substantial risk of loss and is not suitable for everyone. Automated trading systems cannot guarantee profits and can fail through software, connection, broker or signal errors. All trades shown are simulated or on practice accounts; simulated results do not reflect real fills, slippage, fees or market conditions, and do not predict future results. PropTradeBot executes signals you provide; it does not create trading strategies or signals.</p>
+    <div class="links"><span>© 2026 PropTradeBot</span><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/support.html">Support</a></div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('signup').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = document.getElementById('c-submit');
+    const msg = document.getElementById('msg');
+    const email = document.getElementById('c-email');
+    if (!email.value || !email.checkValidity()) { msg.style.color = 'var(--red)'; msg.textContent = 'Enter a valid email address.'; email.focus(); return; }
+    btn.disabled = true; msg.textContent = '';
+    try {
+      const res = await fetch('/api/course', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.value,
+          first_name: document.getElementById('c-name').value,
+          website: document.getElementById('c-website').value,
+          source: (new URLSearchParams(location.search).get('utm_source') || 'course')
+        })
+      });
+      const data = await res.json();
+      if (data.success) { msg.style.color = 'var(--green)'; msg.textContent = data.message; document.getElementById('signup').reset(); }
+      else { msg.style.color = 'var(--red)'; msg.textContent = data.error || 'Something went wrong. Please try again.'; }
+    } catch (e) {
+      msg.style.color = 'var(--red)';
+      msg.textContent = 'Could not reach the server. Email support@proptradebot.com and we will add you.';
+    } finally { btn.disabled = false; }
+  });
+</script>
+</body>
+</html>

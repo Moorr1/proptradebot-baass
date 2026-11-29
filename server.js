@@ -181,6 +181,11 @@ mountOnboarding(app, pool, { auth: clerkAuth, latestVersion: LATEST_APP_VERSION 
 // Waitlist while sales are closed (ops #4). Needs migrate_waitlist.sql.
 const { mountWaitlist } = require('./waitlist');
 mountWaitlist(app, pool);
+
+// Free course "Futures Automation Foundations" (2026-11-28). Needs migrate_course.sql.
+// Stores signups always; sends the 7 emails only once its env vars are set (see course.js).
+const { mountCourse } = require('./course');
+mountCourse(app, pool).startScheduler();
 app.use('/api/accounts', clerkAuth);
 
 // Bot gateway routes use API key auth (below), not Clerk
