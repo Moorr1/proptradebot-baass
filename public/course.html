@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automate the trading you already do — a free course from PropTradeBot</title>
+  <meta name="description" content="A free 7-lesson course for traders who already trade Topstep accounts by hand: what manual entries cost, how an alert becomes an order, Topstep's API rules, risk controls, TradingView alerts and testing.">
+  <link rel="canonical" href="https://proptradebot.com/course">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PropTradeBot">
+  <meta property="og:title" content="Automate the trading you already do — free course">
+  <meta property="og:description" content="Seven short lessons for traders who place orders by hand from TradingView alerts or a Discord room.">
+  <meta property="og:url" content="https://proptradebot.com/course">
+  <meta property="og:image" content="https://proptradebot.com/img/og-card-2026-11.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/ptb-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+  :root{
+    --paper:#f5f3ee; --paper2:#ecE9e1; --ink:#15171b; --ink2:#3b3f46; --muted:#6a6e75; --line:#d9d5cb;
+    --green:#0e7a4a; --red:#b3261e;
+    --term:#121417; --termline:#2a2e34; --termtext:#d7dbe0; --termdim:#7d848d;
+    --serif:"Iowan Old Style","Charter","Palatino","Georgia",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",sans-serif;
+    --mono:ui-monospace,"SF Mono","Menlo","Consolas",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--green)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 40px}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:76px;border-bottom:1px solid var(--line)}
+  .tag{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  h1{font:500 58px/1.04 var(--serif);letter-spacing:-.02em}
+  h1 em,h2 em{font-style:italic;color:var(--green)}
+  h2{font:500 42px/1.1 var(--serif);letter-spacing:-.015em}
+  h3{font:500 22px/1.25 var(--serif)}
+  .hero{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;padding:72px 0 80px}
+  .hero-copy{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px}
+  .lede{font-size:19px;color:var(--ink2);max-width:32em}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 28px;font:13px/1.4 var(--mono);color:var(--muted)}
+  form.signup{flex:1 1 360px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:16px}
+  form.signup h2{font-size:26px}
+  form.signup p{font-size:15px;color:var(--ink2)}
+  label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+  input[type=text],input[type=email]{height:46px;padding:0 12px;border-radius:6px;border:1px solid #c9c4b8;background:var(--paper);color:var(--ink);font:16px var(--sans)}
+  input:focus{outline:2px solid var(--green);outline-offset:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:0;background:var(--ink);color:var(--paper);font:600 15px/1 var(--sans);cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--green)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .fine{font-size:13px;color:var(--muted)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  #msg{min-height:1.2em;font-size:15px}
+  .band{border-top:1px solid var(--line);background:var(--paper2)}
+  .band .wrap,.sec{padding-top:72px;padding-bottom:72px}
+  .head{display:flex;flex-direction:column;gap:10px;max-width:680px;margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .vid{position:relative;aspect-ratio:16/9;margin-top:8px;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .lesson{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 22px 26px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+  .lesson .n{font:13px/1 var(--mono);color:var(--muted)}
+  .lesson p{font-size:15px;color:var(--ink2)}
+  .split{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+  .split > div:first-child{flex:999 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px}
+  .split p{font-size:18px;color:var(--ink2)}
+  .log{flex:1 1 380px;min-width:0;background:var(--term);border:1px solid var(--termline);border-radius:8px;overflow:hidden;font:13px/1.5 var(--mono)}
+  .log .top{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--termline);color:var(--termdim)}
+  .log .row{display:flex;gap:16px;padding:14px 16px;border-bottom:1px solid var(--termline)}
+  .log .row:last-child{border-bottom:0}
+  .log b{flex:0 0 76px}
+  .log .no{color:#e5776f}.log .yes{color:#7fcfa4}
+  .log span{display:flex;flex-direction:column;gap:4px;color:var(--termtext)}
+  .log small{font-size:13px;color:var(--termdim)}
+  .fit{display:flex;flex-wrap:wrap;gap:24px;border-top:1px solid var(--line)}
+  .fit > div{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .fit h2{font-size:28px}
+  .fit ul{padding-left:20px;display:flex;flex-direction:column;gap:10px;color:var(--ink2)}
+  .dark{background:var(--ink);color:var(--paper)}
+  .dark .wrap{padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+  .dark h2{font-size:40px}
+  .dark h2 em{color:#7fcfa4}
+  .dark p{color:#b9bdc4;font-size:16px;margin-top:12px}
+  .dark .btn{background:var(--paper);color:var(--ink)}
+  .dark .btn:hover{background:#fff}
+  footer{padding:40px 0 56px;display:flex;flex-direction:column;gap:14px;font-size:13px;line-height:1.6;color:var(--muted)}
+  footer .links{display:flex;flex-wrap:wrap;gap:20px}
+  @media (max-width:640px){.wrap{padding:0 20px} h1{font-size:42px} h2{font-size:32px} .dark h2{font-size:30px} .hero{padding:44px 0 56px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="/" style="display:block;line-height:0"><img src="/img/ptb-logo-light-small.svg" alt="PropTradeBot" style="height:26px;width:auto"></a>
+    <span class="tag">Free course · no payment details</span>
+  </nav>
+
+  <div class="hero">
+<div class="hero-copy">
+<div class="eyebrow">Free course · presented by PropTradeBot</div>
+<h1>Automate the trading <em>you already do</em></h1>
+<p class="lede">For traders who already trade Topstep accounts and place orders by hand, from TradingView alerts or a Discord room. Seven short lessons on what entering by hand costs, how automation works, Topstep's own API rules, the risk controls any tool needs, and how to test before real money.</p>
+<div class="facts"><span>7 lessons · 2–4 min each</span><span>Watch free, no sign-up needed</span><span>Lessons 1–6 work with any tool</span></div>
+</div>
+
+<form class="signup" id="signup" novalidate>
+<h2>Get it by email</h2>
+<p>One lesson in your inbox every day or two, starting with lesson 1 today.</p>
+<label for="c-name">First name<input id="c-name" type="text" maxlength="60" autocomplete="given-name"></label>
+<label for="c-email">Email<input id="c-email" type="email" maxlength="254" autocomplete="email" required></label>
+<input type="text" class="hp" id="c-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn" id="c-submit">Send me lesson 1</button>
+<p id="msg" role="status"></p>
+<p class="fine">Free. Unsubscribe any time. Futures are high risk; this is education, not financial advice. <a href="/privacy.html">Privacy policy</a></p>
+</form>
+</div>
+</div>
+
+<section class="band" id="lessons">
+<div class="wrap">
+<div class="head">
+<div class="eyebrow">The course</div>
+<h2>Watch it here.</h2>
+</div>
+<div class="grid">
+<div class="lesson"><span class="n">01 · 3:33</span><h3>What manual entries cost you</h3><p>Missed alerts, late entries, mistakes in a rush, chasing, and why automation needs its own limits.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/WRl52yD_Xtg" title="Lesson 1: What manual entries cost you" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">02 · 3:17</span><h3>How an alert becomes an order</h3><p>Signal, delivery, check, order. Where each link fails, and why late should mean not traded.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/X-3ddzu7_jE" title="Lesson 2: How an alert becomes an order" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">03 · 3:20</span><h3>Topstep&#x27;s API rules, at the source</h3><p>Topstep&#x27;s own API page, read word for word: setup, your key, where trading must come from, disclaimers.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/K0Qd_wMLO0I" title="Lesson 3: Topstep&#x27;s API rules, at the source" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">04 · 3:35</span><h3>Risk controls every automation needs</h3><p>Seven controls to judge any tool by, from a stop on every entry to a way to take over.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/2PjSNeIBMGo" title="Lesson 4: Risk controls every automation needs" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">05 · 3:19</span><h3>Turning a TradingView strategy into alerts</h3><p>Webhooks, placeholders, the exit trap, matching the chart to your contract, and delivery failures.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/aHivRhPy8uo" title="Lesson 5: Turning a TradingView strategy into alerts" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">06 · 2:55</span><h3>Test on a practice account first</h3><p>Seven steps before real money: prove delivery, shadow, smallest size, break it on purpose, unplug it.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/K0dusOQu90Q" title="Lesson 6: Test on a practice account first" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">07 · 2:19</span><h3>How I do it with PropTradeBot</h3><p>The one product lesson: the checklist from lesson 4, shown in my own app on a test account.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/WuKbPqoPfZg" title="Lesson 7: How I do it with PropTradeBot" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+</div>
+</div>
+</section>
+
+<div class="wrap sec">
+<div class="split">
+<div>
+<div class="eyebrow">Why this course</div>
+<h2>Honest about where it breaks.</h2>
+<p>Alerts arrive late or not at all. Orders get rejected. Fills slip. A tool that guesses is worse than doing it by hand. Each lesson shows where things go wrong, and why a good setup refuses a trade it isn't sure about.</p>
+<p>I'm Richard. I placed orders by hand too, then built PropTradeBot. Lessons 1 to 6 hold true whatever tool you use; lesson 7 is the only one that shows mine.</p>
+</div>
+<div class="log" role="img" aria-label="Illustration of refusals: a late alert, the wrong contract and a second entry are refused; a valid entry is traded with its stop">
+<div class="top"><span>course · lesson 4</span><span>illustration</span></div>
+<div class="row"><b class="no">REFUSED</b><span>Alert arrived too late<small>Late means not traded.</small></span></div>
+<div class="row"><b class="no">REFUSED</b><span>Wrong contract for this leg<small>Refused, never converted.</small></span></div>
+<div class="row"><b class="no">REFUSED</b><span>Second entry while a trade is open<small>One trade at a time.</small></span></div>
+<div class="row"><b class="yes">TRADED</b><span>BUY 1 MES · test account<small>Entry and stop go in together.</small></span></div>
+</div>
+</div>
+</div>
+
+<div class="wrap">
+<div class="fit sec">
+<div>
+<h2>This course is for you if</h2>
+<ul>
+<li>You trade Topstep accounts and place orders by hand</li>
+<li>Your signals come from TradingView alerts or a Discord room</li>
+<li>You want to know what to check before you automate anything</li>
+</ul>
+</div>
+<div>
+<h2>It isn't, if you want</h2>
+<ul>
+<li>A strategy or trade ideas. Automation executes signals; it doesn't create them</li>
+<li>A bot that makes money while you're not watching</li>
+<li>Promises about profits or results</li>
+</ul>
+</div>
+</div>
+</div>
+
+<section class="dark">
+<div class="wrap">
+<div style="flex:999 1 480px;min-width:0">
+<h2>Test first. <em>Then decide.</em></h2>
+<p>Whatever tool you use, run lesson 6 before real money: practice account, smallest size, break it on purpose.</p>
+</div>
+<a class="btn" href="#lessons">Watch lesson 1</a>
+</div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <p>Automate the trading you already do is presented by PropTradeBot for education only. It is not financial, investment or trading advice. Futures trading involves substantial risk of loss and is not suitable for everyone. Automated trading systems cannot guarantee profits and can fail through software, connection, broker or signal errors. All trades shown are simulated or on practice accounts; simulated results do not reflect real fills, slippage, fees or market conditions, and do not predict future results. PropTradeBot executes signals you provide; it does not create trading strategies or signals.</p>
+    <div class="links"><span>© 2026 PropTradeBot</span><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/support.html">Support</a></div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('signup').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = document.getElementById('c-submit');
+    const msg = document.getElementById('msg');
+    const email = document.getElementById('c-email');
+    if (!email.value || !email.checkValidity()) { msg.style.color = 'var(--red)'; msg.textContent = 'Enter a valid email address.'; email.focus(); return; }
+    btn.disabled = true; msg.textContent = '';
+    try {
+      const res = await fetch('/api/course', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.value,
+          first_name: document.getElementById('c-name').value,
+          website: document.getElementById('c-website').value,
+          source: (new URLSearchParams(location.search).get('utm_source') || 'course')
+        })
+      });
+      const data = await res.json();
+      if (data.success) { msg.style.color = 'var(--green)'; msg.textContent = data.message; document.getElementById('signup').reset(); }
+      else { msg.style.color = 'var(--red)'; msg.textContent = data.error || 'Something went wrong. Please try again.'; }
+    } catch (e) {
+      msg.style.color = 'var(--red)';
+      msg.textContent = 'Could not reach the server. Email support@proptradebot.com and we will add you.';
+    } finally { btn.disabled = false; }
+  });
+</script>
+</body>
+</html>
