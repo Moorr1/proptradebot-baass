@@ -1,4 +1,4 @@
-// Free course "Futures Automation Foundations" (2026-11-28). Needs migrate_course.sql.
+// Free course "Automate the trading you already do" (2026-12-03; first drafted 2026-11-28). Needs migrate_course.sql.
 //   POST /api/course {email, first_name?, source?}   -> stores the signup once (same reply either way)
 //   GET  /course/unsubscribe?t=<token>                -> confirm page
 //   POST /course/unsubscribe?t=<token>                -> unsubscribes (also RFC 8058 one-click)
@@ -7,9 +7,9 @@
 //
 // Nothing is sent until ALL of these are set (signups are still stored meanwhile):
 //   COURSE_SENDING=on, RESEND_API_KEY, COURSE_FROM, COURSE_POSTAL_ADDRESS,
-//   COURSE_VIDEO_URLS (6 links, comma-separated, in order)
-// Optional: COURSE_REPLY_TO (default support@proptradebot.com), COURSE_WORKSHEET_URL,
-//   COURSE_TRIAL_URL, COURSE_SETUP_URL (else email 7 says "reply to book"), COURSE_DAILY_CAP (default 90),
+//   COURSE_VIDEO_URLS optional: 7 links in order (defaults to the public YouTube lessons)
+// Optional: COURSE_REPLY_TO (default support@proptradebot.com),
+//   COURSE_TRIAL_URL, COURSE_DAILY_CAP (default 90),
 //   PUBLIC_URL (default https://proptradebot.com).
 
 const crypto = require('crypto');
@@ -19,7 +19,7 @@ const emails = require('./course_emails');
 const WINDOW_MS = 60 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
 const MAX_ATTEMPTS = 5;
-const OK_MESSAGE = "You're in. Video 1 and your worksheet are on their way to your inbox.";
+const OK_MESSAGE = "You're in. Lesson 1 is on its way to your inbox.";
 
 function clientIp(req) {
   const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
@@ -28,7 +28,7 @@ function clientIp(req) {
 
 function readConfig(env = process.env) {
   const base = (env.PUBLIC_URL || 'https://proptradebot.com').replace(/\/$/, '');
-  const videos = String(env.COURSE_VIDEO_URLS || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const videos = String(env.COURSE_VIDEO_URLS || 'https://youtu.be/WRl52yD_Xtg,https://youtu.be/X-3ddzu7_jE,https://youtu.be/K0Qd_wMLO0I,https://youtu.be/2PjSNeIBMGo,https://youtu.be/aHivRhPy8uo,https://youtu.be/K0dusOQu90Q,https://youtu.be/WuKbPqoPfZg').split(',').map((s) => s.trim()).filter(Boolean);
   const cfg = {
     sending: env.COURSE_SENDING === 'on',
     apiKey: env.RESEND_API_KEY || '',
@@ -36,7 +36,7 @@ function readConfig(env = process.env) {
     replyTo: env.COURSE_REPLY_TO || 'support@proptradebot.com',
     postal: env.COURSE_POSTAL_ADDRESS || '',
     videos,
-    worksheet: env.COURSE_WORKSHEET_URL || `${base}/downloads/course-worksheet.pdf`,
+    topstep: 'https://help.topstep.com/en/articles/11187768-topstepx-api-access',
     trial: env.COURSE_TRIAL_URL || 'https://whop.com/proptradebot/proptradebot-pro/',
     setup: env.COURSE_SETUP_URL || '',
     dailyCap: Math.max(1, parseInt(env.COURSE_DAILY_CAP || '90', 10) || 90),
@@ -47,7 +47,7 @@ function readConfig(env = process.env) {
   if (!cfg.apiKey) missing.push('RESEND_API_KEY');
   if (!cfg.from) missing.push('COURSE_FROM');
   if (!cfg.postal) missing.push('COURSE_POSTAL_ADDRESS');
-  if (videos.length !== 6 || !videos.every((v) => /^https:\/\//.test(v))) missing.push('COURSE_VIDEO_URLS (6 https links)');
+  if (videos.length !== 7 || !videos.every((v) => /^https:\/\//.test(v))) missing.push('COURSE_VIDEO_URLS (7 https links)');
   cfg.missing = missing;
   cfg.ready = missing.length === 0;
   return cfg;
@@ -110,7 +110,7 @@ function mountCourse(app, pool, { env = process.env, now = () => Date.now(), sen
         const attempts = claim.rows[0].attempts;
 
         const unsubscribe = `${cfg.base}/course/unsubscribe?t=${s.unsub_token}`;
-        const ctx = { name: s.first_name, worksheet: cfg.worksheet, trial: cfg.trial, setup: cfg.setup, unsubscribe, postal: cfg.postal };
+        const ctx = { name: s.first_name, topstep: cfg.topstep, trial: cfg.trial, unsubscribe, postal: cfg.postal };
         cfg.videos.forEach((v, i) => { ctx['video' + (i + 1)] = v; });
         const mail = emails.render(step, ctx);
         try {
@@ -174,7 +174,7 @@ function mountCourse(app, pool, { env = process.env, now = () => Date.now(), sen
   app.get('/course/unsubscribe', (req, res) => {
     const t = tokenOf(req);
     if (!t) return res.status(400).send(page('Unsubscribe', '<h1>That link isn\'t valid.</h1><p>Reply to any course email and we\'ll take you off the list.</p>'));
-    res.send(page('Unsubscribe', `<h1>Stop the course emails?</h1><p>You won't get any more Futures Automation Foundations emails.</p><form method="post" action="/course/unsubscribe?t=${t}"><button class="cta" type="submit" style="border:0;cursor:pointer;font:inherit">Unsubscribe</button></form>`));
+    res.send(page('Unsubscribe', `<h1>Stop the course emails?</h1><p>You won&#39;t get any more course emails.</p><form method="post" action="/course/unsubscribe?t=${t}"><button class="cta" type="submit" style="border:0;cursor:pointer;font:inherit">Unsubscribe</button></form>`));
   });
 
   app.post('/course/unsubscribe', async (req, res) => {
@@ -182,7 +182,7 @@ function mountCourse(app, pool, { env = process.env, now = () => Date.now(), sen
     if (!t) return res.status(400).send(page('Unsubscribe', '<h1>That link isn\'t valid.</h1>'));
     try {
       await pool.query('UPDATE course_signups SET unsubscribed_at = COALESCE(unsubscribed_at, now()), next_send_at = NULL WHERE unsub_token = $1', [t]);
-      res.send(page('Unsubscribed', '<h1>You\'re unsubscribed.</h1><p>No more course emails will be sent. The videos stay available if you saved the links.</p>'));
+      res.send(page('Unsubscribed', '<h1>You\'re unsubscribed.</h1><p>No more course emails will be sent. The lessons stay free at proptradebot.com/course.</p>'));
     } catch (e) {
       console.error('[course] unsubscribe failed:', e.message);
       res.status(503).send(page('Unsubscribe', '<h1>Something went wrong.</h1><p>Reply to any course email and we\'ll take you off the list.</p>'));

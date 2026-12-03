@@ -57,7 +57,7 @@ function fakePool() {
 
 const ENV = {
   COURSE_SENDING: 'on', RESEND_API_KEY: 're_test', COURSE_FROM: 'Richard <richard@example.com>', COURSE_POSTAL_ADDRESS: 'PO Box 1, Tamarac, FL',
-  COURSE_VIDEO_URLS: [1, 2, 3, 4, 5, 6].map((n) => `https://youtu.be/v${n}`).join(','), COURSE_DAILY_CAP: '90',
+  COURSE_VIDEO_URLS: [1, 2, 3, 4, 5, 6, 7].map((n) => `https://youtu.be/v${n}`).join(','), COURSE_DAILY_CAP: '90',
 };
 
 function setup(env, sendImpl) {
@@ -106,7 +106,7 @@ async function test(name, fn) {
     assert.deepStrictEqual(m.to, ['sam@example.com']);
     assert.strictEqual(m.subject, emails.EMAILS[0].subject);
     assert.ok(m.text.startsWith('Hi Sam,'));
-    assert.ok(m.text.includes('https://youtu.be/v1') && m.text.includes('/downloads/course-worksheet.pdf'));
+    assert.ok(m.text.includes('https://youtu.be/v1') && m.text.includes('Lesson 2 arrives tomorrow'));
     assert.ok(m.text.includes('PO Box 1, Tamarac, FL'));
     assert.ok(/^<https:\/\/proptradebot\.com\/course\/unsubscribe\?t=[a-f0-9]{48}>$/.test(m.headers['List-Unsubscribe']));
     assert.strictEqual(m.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
@@ -140,7 +140,7 @@ async function test(name, fn) {
     clock += 30 * DAY; await t.course.tick();
     assert.strictEqual(t.outbox.length, 7);
     assert.strictEqual(t.db.signups[0].next_send_at, null);
-    assert.ok(t.outbox[6].text.includes('$49/month') && t.outbox[6].text.includes('reply to this email'));
+    assert.ok(t.outbox[6].text.includes('$49/month') && t.outbox[6].text.includes('https://youtu.be/v7'));
     t.close();
   });
 

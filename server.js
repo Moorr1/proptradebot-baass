@@ -182,7 +182,7 @@ mountOnboarding(app, pool, { auth: clerkAuth, latestVersion: LATEST_APP_VERSION 
 const { mountWaitlist } = require('./waitlist');
 mountWaitlist(app, pool);
 
-// Free course "Futures Automation Foundations" (2026-11-28). Needs migrate_course.sql.
+// Free course "Automate the trading you already do" (2026-12-03). Needs migrate_course.sql.
 // Stores signups always; sends the 7 emails only once its env vars are set (see course.js).
 const { mountCourse } = require('./course');
 mountCourse(app, pool).startScheduler();

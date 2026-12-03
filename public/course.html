@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Futures Automation Foundations — a free course presented by PropTradeBot</title>
-  <meta name="description" content="A free six-video course: how futures work, prop-firm rules, orders and risk, and how to automate your own signals safely, starting in simulation. Presented by PropTradeBot.">
+  <title>Automate the trading you already do — a free course from PropTradeBot</title>
+  <meta name="description" content="A free 7-lesson course for traders who already trade Topstep accounts by hand: what manual entries cost, how an alert becomes an order, Topstep's API rules, risk controls, TradingView alerts and testing.">
   <link rel="canonical" href="https://proptradebot.com/course">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PropTradeBot">
-  <meta property="og:title" content="Futures Automation Foundations — free course">
-  <meta property="og:description" content="Six short videos, from zero to your first simulated automated trade. Presented by PropTradeBot.">
+  <meta property="og:title" content="Automate the trading you already do — free course">
+  <meta property="og:description" content="Seven short lessons for traders who place orders by hand from TradingView alerts or a Discord room.">
   <meta property="og:url" content="https://proptradebot.com/course">
   <meta property="og:image" content="https://proptradebot.com/img/og-card-2026-11.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
   .band .wrap,.sec{padding-top:72px;padding-bottom:72px}
   .head{display:flex;flex-direction:column;gap:10px;max-width:680px;margin-bottom:28px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .vid{position:relative;aspect-ratio:16/9;margin-top:8px;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .lesson{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 22px 26px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
   .lesson .n{font:13px/1 var(--mono);color:var(--muted)}
   .lesson p{font-size:15px;color:var(--ink2)}
@@ -92,95 +93,96 @@
   </nav>
 
   <div class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">Free course · presented by PropTradeBot</div>
-      <h1>Futures Automation <em>Foundations</em></h1>
-      <p class="lede">Understand futures, risk, prop-firm rules, and how to automate your own signals safely, starting in simulation. Six short videos from zero to your first simulated automated trade.</p>
-      <div class="facts"><span>6 videos · 5–10 min</span><span>Worksheet + checklist</span><span>Practice accounts only</span></div>
-    </div>
-
-    <form class="signup" id="signup" novalidate>
-      <h2>Get the course by email</h2>
-      <p>Video 1 and your worksheet arrive right away. The rest follow over the next week.</p>
-      <label for="c-name">First name<input id="c-name" type="text" maxlength="60" autocomplete="given-name"></label>
-      <label for="c-email">Email<input id="c-email" type="email" maxlength="254" autocomplete="email" required></label>
-      <input type="text" class="hp" id="c-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn" id="c-submit">Send me video 1</button>
-      <p id="msg" role="status"></p>
-      <p class="fine">Free. Unsubscribe any time. Futures are high risk; this is education, not financial advice. <a href="/privacy.html">Privacy policy</a></p>
-    </form>
-  </div>
+<div class="hero-copy">
+<div class="eyebrow">Free course · presented by PropTradeBot</div>
+<h1>Automate the trading <em>you already do</em></h1>
+<p class="lede">For traders who already trade Topstep accounts and place orders by hand, from TradingView alerts or a Discord room. Seven short lessons on what entering by hand costs, how automation works, Topstep's own API rules, the risk controls any tool needs, and how to test before real money.</p>
+<div class="facts"><span>7 lessons · 2–4 min each</span><span>Watch free, no sign-up needed</span><span>Lessons 1–6 work with any tool</span></div>
 </div>
 
-<section class="band">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">The course</div>
-      <h2>From zero to your first simulated automated trade.</h2>
-    </div>
-    <div class="grid">
-      <div class="lesson"><span class="n">01 · 8 min</span><h3>How futures work</h3><p>ES versus MES, ticks and points, leverage and fees, and why a small move is a big move in your account.</p></div>
-      <div class="lesson"><span class="n">02 · 8 min</span><h3>Prop-firm accounts</h3><p>Evaluations, funded accounts, trailing drawdown, daily loss limits, and your firm’s rules on automation.</p></div>
-      <div class="lesson"><span class="n">03 · 9 min</span><h3>Orders and risk</h3><p>Market, limit and stop orders; stops, targets, trims and runners; slippage and rejected orders.</p></div>
-      <div class="lesson"><span class="n">04 · 9 min</span><h3>Signals versus execution</h3><p>Where trade ideas come from, how one signal travels to your broker, and what can fail at every stage.</p></div>
-      <div class="lesson"><span class="n">05 · 10 min</span><h3>Build a simulated setup</h3><p>One practice account, one test alert, and a log you check line by line before trusting anything.</p></div>
-      <div class="lesson"><span class="n">06 · 7 min</span><h3>Are you ready for live?</h3><p>Risk capital, a signal source you trust on evidence, and your firm’s written permission.</p></div>
-    </div>
-  </div>
+<form class="signup" id="signup" novalidate>
+<h2>Get it by email</h2>
+<p>One lesson in your inbox every day or two, starting with lesson 1 today.</p>
+<label for="c-name">First name<input id="c-name" type="text" maxlength="60" autocomplete="given-name"></label>
+<label for="c-email">Email<input id="c-email" type="email" maxlength="254" autocomplete="email" required></label>
+<input type="text" class="hp" id="c-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn" id="c-submit">Send me lesson 1</button>
+<p id="msg" role="status"></p>
+<p class="fine">Free. Unsubscribe any time. Futures are high risk; this is education, not financial advice. <a href="/privacy.html">Privacy policy</a></p>
+</form>
+</div>
+</div>
+
+<section class="band" id="lessons">
+<div class="wrap">
+<div class="head">
+<div class="eyebrow">The course</div>
+<h2>Watch it here.</h2>
+</div>
+<div class="grid">
+<div class="lesson"><span class="n">01 · 3:33</span><h3>What manual entries cost you</h3><p>Missed alerts, late entries, mistakes in a rush, chasing, and why automation needs its own limits.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/WRl52yD_Xtg" title="Lesson 1: What manual entries cost you" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">02 · 3:17</span><h3>How an alert becomes an order</h3><p>Signal, delivery, check, order. Where each link fails, and why late should mean not traded.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/X-3ddzu7_jE" title="Lesson 2: How an alert becomes an order" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">03 · 3:20</span><h3>Topstep&#x27;s API rules, at the source</h3><p>Topstep&#x27;s own API page, read word for word: setup, your key, where trading must come from, disclaimers.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/K0Qd_wMLO0I" title="Lesson 3: Topstep&#x27;s API rules, at the source" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">04 · 3:35</span><h3>Risk controls every automation needs</h3><p>Seven controls to judge any tool by, from a stop on every entry to a way to take over.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/2PjSNeIBMGo" title="Lesson 4: Risk controls every automation needs" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">05 · 3:19</span><h3>Turning a TradingView strategy into alerts</h3><p>Webhooks, placeholders, the exit trap, matching the chart to your contract, and delivery failures.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/aHivRhPy8uo" title="Lesson 5: Turning a TradingView strategy into alerts" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">06 · 2:55</span><h3>Test on a practice account first</h3><p>Seven steps before real money: prove delivery, shadow, smallest size, break it on purpose, unplug it.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/K0dusOQu90Q" title="Lesson 6: Test on a practice account first" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<div class="lesson"><span class="n">07 · 2:19</span><h3>How I do it with PropTradeBot</h3><p>The one product lesson: the checklist from lesson 4, shown in my own app on a test account.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/WuKbPqoPfZg" title="Lesson 7: How I do it with PropTradeBot" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+</div>
+</div>
 </section>
 
 <div class="wrap sec">
-  <div class="split">
-    <div>
-      <div class="eyebrow">Why this course is different</div>
-      <h2>Honest about where it breaks.</h2>
-      <p>Signals arrive late. Orders get rejected. Fills slip. Prop accounts end on rule breaks, not just bad trades. You'll see where each of those happens, and why a good execution tool refuses a bad signal instead of trading it.</p>
-      <p>I'm Richard. I built PropTradeBot to execute my own signals on prop accounts. This is the course I wish I'd had before I automated anything.</p>
-    </div>
-    <div class="log" role="img" aria-label="Illustration of a log where a late, incomplete or oversized signal is refused and a valid one is traded">
-      <div class="top"><span>course · video 4</span><span>illustration</span></div>
-      <div class="row"><b class="no">REFUSED</b><span>Signal arrived 90 s late<small>Stale signals are never traded.</small></span></div>
-      <div class="row"><b class="no">REFUSED</b><span>Alert is missing its stop<small>No stop, no entry.</small></span></div>
-      <div class="row"><b class="no">REFUSED</b><span>Size over the account limit<small>Your preset decides size, not the alert.</small></span></div>
-      <div class="row"><b class="yes">TRADED</b><span>BUY MES1! · practice account<small>Sized, stopped and laddered by your preset.</small></span></div>
-    </div>
-  </div>
+<div class="split">
+<div>
+<div class="eyebrow">Why this course</div>
+<h2>Honest about where it breaks.</h2>
+<p>Alerts arrive late or not at all. Orders get rejected. Fills slip. A tool that guesses is worse than doing it by hand. Each lesson shows where things go wrong, and why a good setup refuses a trade it isn't sure about.</p>
+<p>I'm Richard. I placed orders by hand too, then built PropTradeBot. Lessons 1 to 6 hold true whatever tool you use; lesson 7 is the only one that shows mine.</p>
+</div>
+<div class="log" role="img" aria-label="Illustration of refusals: a late alert, the wrong contract and a second entry are refused; a valid entry is traded with its stop">
+<div class="top"><span>course · lesson 4</span><span>illustration</span></div>
+<div class="row"><b class="no">REFUSED</b><span>Alert arrived too late<small>Late means not traded.</small></span></div>
+<div class="row"><b class="no">REFUSED</b><span>Wrong contract for this leg<small>Refused, never converted.</small></span></div>
+<div class="row"><b class="no">REFUSED</b><span>Second entry while a trade is open<small>One trade at a time.</small></span></div>
+<div class="row"><b class="yes">TRADED</b><span>BUY 1 MES · test account<small>Entry and stop go in together.</small></span></div>
+</div>
+</div>
 </div>
 
 <div class="wrap">
-  <div class="fit sec">
-    <div>
-      <h2>This course is for you if</h2>
-      <ul>
-        <li>You're curious how automated futures trading actually works</li>
-        <li>You have a strategy or signal provider and want it executed reliably</li>
-        <li>You trade a prop account and need to stay inside its rules</li>
-      </ul>
-    </div>
-    <div>
-      <h2>It isn't, if you want</h2>
-      <ul>
-        <li>A bot that makes money while you're not watching</li>
-        <li>A strategy handed to you. Automation executes signals; it doesn't create them</li>
-        <li>Promises about profits or passing an evaluation</li>
-      </ul>
-    </div>
-  </div>
+<div class="fit sec">
+<div>
+<h2>This course is for you if</h2>
+<ul>
+<li>You trade Topstep accounts and place orders by hand</li>
+<li>Your signals come from TradingView alerts or a Discord room</li>
+<li>You want to know what to check before you automate anything</li>
+</ul>
+</div>
+<div>
+<h2>It isn't, if you want</h2>
+<ul>
+<li>A strategy or trade ideas. Automation executes signals; it doesn't create them</li>
+<li>A bot that makes money while you're not watching</li>
+<li>Promises about profits or results</li>
+</ul>
+</div>
+</div>
 </div>
 
 <section class="dark">
-  <div class="wrap">
-    <div style="flex:999 1 480px;min-width:0">
-      <h2>Start in simulation. <em>Stay there until you're ready.</em></h2>
-      <p>Already have a strategy or signal provider? The last video covers PropTradeBot's 7-day trial and a free setup session.</p>
-    </div>
-    <a class="btn" href="#signup">Start the free course</a>
-  </div>
+<div class="wrap">
+<div style="flex:999 1 480px;min-width:0">
+<h2>Test first. <em>Then decide.</em></h2>
+<p>Whatever tool you use, run lesson 6 before real money: practice account, smallest size, break it on purpose.</p>
+</div>
+<a class="btn" href="#lessons">Watch lesson 1</a>
+</div>
 </section>
 
 <div class="wrap">
   <footer>
-    <p>Futures Automation Foundations is presented by PropTradeBot for education only. It is not financial, investment or trading advice. Futures trading involves substantial risk of loss and is not suitable for everyone. Automated trading systems cannot guarantee profits and can fail through software, connection, broker or signal errors. All trades shown are simulated or on practice accounts; simulated results do not reflect real fills, slippage, fees or market conditions, and do not predict future results. PropTradeBot executes signals you provide; it does not create trading strategies or signals.</p>
+    <p>Automate the trading you already do is presented by PropTradeBot for education only. It is not financial, investment or trading advice. Futures trading involves substantial risk of loss and is not suitable for everyone. Automated trading systems cannot guarantee profits and can fail through software, connection, broker or signal errors. All trades shown are simulated or on practice accounts; simulated results do not reflect real fills, slippage, fees or market conditions, and do not predict future results. PropTradeBot executes signals you provide; it does not create trading strategies or signals.</p>
     <div class="links"><span>© 2026 PropTradeBot</span><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/support.html">Support</a></div>
   </footer>
 </div>
